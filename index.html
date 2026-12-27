@@ -1,33 +1,84 @@
-<!DOCTYPE html>
-<html lang="sw"><head><meta charset="UTF-8">
+<!DOCTYPE html><html lang="sw"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>@speed_awr360° GLOBAL CPU</title>
-<style>body{font-family:Arial;background:#001a4d;color:#fff;text-align:center;padding:15px}h1{color:#ffd700}input,select{display:block;width:92%;max-width:360px;margin:10px auto;padding:14px;border-radius:10px;border:0}button{background:#ffd700;color:#001a4d;font-weight:bold;padding:14px 30px;border:0;border-radius:10px;font-size:18px}.card{background:#002b7a;border:1px solid #ffd700;padding:18px;border-radius:15px;max-width:420px;margin:15px auto}#clock{color:#ffd700;font-size:34px;font-weight:bold}</style>
+<style>body{font-family:Arial;background:#001a4d;color:#fff;text-align:center;padding:15px}h1,h2,h3{color:#ffd700}input,select,textarea{display:block;width:92%;max-width:390px;margin:10px auto;padding:14px;border-radius:10px;border:0}button{background:#ffd700;color:#001a4d;font-weight:bold;padding:14px 24px;border:0;border-radius:10px;margin:5px;font-size:16px}.card{background:#002b7a;border:1px solid #ffd700;padding:18px;border-radius:15px;max-width:460px;margin:15px auto}#clock{color:#ffd700;font-size:36px;font-weight:bold}#out{white-space:pre-wrap;text-align:left;background:#000d2e;padding:12px;border-radius:10px;min-height:60px}img{width:92%;max-width:360px;border-radius:15px}</style>
 </head><body>
-<h1>@speed_awr360<sup>°</sup><br>GLOBAL<br>CPU.</h1>
+<p><b>Praise And Glory To God The Father Almighty, Jesus Christ God Almighty, The Holy Spirit God Almighty, Amen.</b></p>
+<img src="https://raw.githubusercontent.com/georgemasambu6-ctrl/speed-awr360-global-cpu/main/IMG-20261227-WA0011%281%29.jpg" alt="@speed_awr360° GLOBAL CPU">
 <h2>WELCOME TO @speed_awr360<sup>°</sup> GLOBAL CPU</h2>
-<div class="card"><div id="clock">--:--:--</div><div id="date"></div><div>Mwanza City, Tanzania — Africa</div></div>
+<p>Founder and CEO: George Joseph Masambu<br>Garaji Joseph Masambu<br>Mwanza City, Tanzania<br>THE GLOBAL TECHNOLOGY<br>THE GLOBAL POSITIVE MIND SET CENTRE<br>BRELA: 517494 | 13 June 2022<br>georgemasambu6@gmail.com<br>+255685198068, +255744769060, +255717314652</p>
+<div class="card"><div id="clock">--:--:--</div><div id="date"></div><div>Mwanza City, Tanzania : Africa</div></div>
 <select id="lang"></select>
 <div id="auth">
 <div class="card"><h2>Jisajili</h2>
 <select id="category"><option>Personal Account</option><option>Government Enterprise</option><option>Corporate Enterprise</option><option>Special Free Access</option></select>
+<select id="group"><option>Americas and Europe: USA, UK, Russia</option><option>Asia and Australia: China, Japan, India, Australia</option><option>Middle East: UAE, Israel, Egypt</option><option>East Africa: Ethiopia, Uganda, Kenya, Tanzania</option><option>West and Central Africa: Ghana, Nigeria, Congo-Brazzaville, DR Congo</option><option>Southern Africa: Mozambique, Angola, Zimbabwe, South Africa</option></select>
 <input id="fullname" placeholder="Jina lako"><input id="regemail" placeholder="Email">
-<input id="regpass" type="password" placeholder="Password">
-<button onclick="reg()">Jisajili</button></div>
-<div class="card"><h2>Ingia</h2>
-<input id="logemail" placeholder="Email"><input id="logpass" type="password" placeholder="Password">
-<button onclick="log()">Ingia</button></div><p id="msg"></p></div>
-<div id="dash" style="display:none" class="card"><h2 id="welcome"></h2>
-<p id="info"></p><p>Subscription: Haijalipwa / Special Free Access inasubiri uhakiki</p>
-<p>CRDB Lipa Namba: <b>10055686</b><br>GARAJI JOSEPH MASAMBU<br>TSh 20,000 / mwezi</p>
+<input id="regpass" type="password" placeholder="Password"><button onclick="reg()">Jisajili</button></div>
+<div class="card"><h2>Ingia</h2><input id="logemail" placeholder="Email">
+<input id="logpass" type="password" placeholder="Password"><button onclick="log()">Ingia</button></div>
+<p id="msg"></p></div>
+<div id="dash" style="display:none">
+<div class="card"><h2 id="welcome"></h2><p id="info"></p>
+<p>Subscription Status: Inasubiri malipo / uhakiki<br>Payment Status: Haijathibitishwa<br>Security Status: Active</p></div>
+<div class="card"><h3>Malipo: CRDB BANK PLC</h3>
+<select id="months" onchange="price()"><option value="1">1 month: TSh 20,000</option><option value="3">3 months: TSh 60,000</option><option value="6">6 months: TSh 120,000</option><option value="9">9 months: TSh 180,000</option><option value="12">12 months: TSh 240,000</option></select>
+<p id="amount"><b>Amount: TSh 20,000</b></p>
+<p><b>Scan QR hii ya CRDB Lipa Namba kulipa:</b></p>
+<img src="https://raw.githubusercontent.com/georgemasambu6-ctrl/speed-awr360-global-cpu/main/IMG_20261228_000249.jpg" alt="CRDB Lipa Namba QR">
+<p>CRDB Lipa Namba: <b>10055686</b><br>GARAJI JOSEPH MASAMBU</p>
+<p>Baada ya benki kuthibitisha, mfumo utaonyesha UMELIPA na receipt yenye Receipt QR. Receipt QR si ya kulipia.</p></div>
+<div class="card"><h3>CPU Console</h3>
+<p>LOAD, ADD, SUB, SET, LOG, NPRED, STORE, RECALL, JZ, OUT, BRAIN, CLOCK, HALT<br>Registers 0-7 | Memory 0-255</p>
+<textarea id="prog" rows="8">LOAD 0 10
+LOAD 1 5
+ADD 0 1
+STORE 0 100
+RECALL 2 100
+OUT 2
+CLOCK
+BRAIN
+HALT</textarea>
+<button onclick="runCPU()">RUN CPU</button><button onclick="train()">NeuralCore Train</button>
+<div id="out"></div></div>
+<div class="card"><h3>Brain Engine: Pathways 13</h3><p id="brain"></p></div>
+<div class="card"><h3>QR Security</h3><input id="token" placeholder="Security token">
+<button onclick="secure()">Verify</button><p id="sec"></p></div>
 <button onclick="location.reload()">Toka</button></div>
+<p><b>Praise And Glory To God The Father Almighty, Jesus Christ God Almighty, The Holy Spirit God Almighty, Amen.</b></p>
 <script>
 const langs=["English","Kiswahili","French","Spanish","Portuguese","Arabic","Chinese (Mandarin)","Japanese","Hindi","German","Russian","Italian","Korean","Turkish","Dutch","Bengali","Urdu","Persian (Farsi)","Hebrew","Indonesian","Malay","Thai","Vietnamese","Filipino","Burmese","Nepali","Tamil","Telugu","Punjabi","Greek","Polish","Ukrainian","Swedish","Norwegian","Danish","Finnish","Czech","Romanian","Amharic","Hausa","Zulu","Xhosa","Shona","Sesotho","Yoruba","Igbo","Somali","Oromo","Kinyarwanda","Kirundi"];
-let L=document.getElementById('lang');langs.forEach(x=>L.innerHTML+='<option>'+x+'</option>');
-L.value=localStorage.lang||'Kiswahili';L.onchange=()=>localStorage.lang=L.value;
-setInterval(()=>{let n=new Date(),o={timeZone:'Africa/Dar_es_Salaam'};clock.textContent=n.toLocaleTimeString('en-GB',{...o,hour12:false});date.textContent=n.toLocaleDateString('en-GB',{...o,weekday:'long',day:'numeric',month:'long',year:'numeric'})},1000);
+langs.forEach(x=>lang.innerHTML+='<option>'+x+'</option>');lang.value=localStorage.lang||'Kiswahili';
+lang.onchange=()=>{localStorage.lang=lang.value;document.dir=['Arabic','Hebrew','Persian (Farsi)','Urdu'].includes(lang.value)?'rtl':'ltr'};
+const paths=["Thalamus: Route information","Cerebral Cortex: General processing","Hippocampus: Memory","Amygdala: Priority and threat","Cerebellum: Timing and coordination","Corpus Callosum: Communication","Brainstem: Core runtime","Hypothalamus: Operating state","Basal Ganglia: Action selection","Prefrontal Cortex: Planning","Temporal Lobe: Text and language","Occipital Lobe: Image and visual","Parietal Lobe: Spatial and sensory"];
+brain.innerHTML=paths.join('<br>');
+function tick(){let n=new Date(),o={timeZone:'Africa/Dar_es_Salaam'};clock.textContent=n.toLocaleTimeString('en-GB',{...o,hour12:false});date.textContent=n.toLocaleDateString('en-GB',{...o,weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+setInterval(tick,1000);tick();
+function price(){amount.innerHTML='<b>Amount: TSh '+(20000*months.value).toLocaleString()+'</b>'}
 const v=id=>document.getElementById(id).value.trim();
-async function post(u,d){msg.textContent='Subiri...';let r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let j=await r.json();msg.textContent=j.message;alert(j.message);if(j.message.includes('Karibu')){auth.style.display='none';dash.style.display='block';welcome.textContent=j.message;info.textContent='Lugha: '+L.value+' | Akaunti: '+category.value}}
-function reg(){post('/register',{name:v('fullname'),email:v('regemail'),password:v('regpass'),category:category.value,language:L.value})}
+async function post(u,d){msg.textContent='Subiri...';let r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let j=await r.json();msg.textContent=j.message;alert(j.message);
+if(j.message.includes('Karibu')){auth.style.display='none';dash.style.display='block';welcome.textContent=j.message;info.textContent='Lugha: '+lang.value+' | Akaunti: '+category.value+' | '+group.value}}
+function reg(){post('/register',{name:v('fullname'),email:v('regemail'),password:v('regpass'),category:category.value,group:group.value,language:lang.value})}
 function log(){post('/login',{email:v('logemail'),password:v('logpass')})}
+function runCPU(){let R=[0,0,0,0,0,0,0,0],M=Array(256).fill(0),lines=prog.value.trim().split('\n'),res=[];
+for(let pc=0;pc<lines.length;pc++){let p=lines[pc].trim().split(/\s+/),op=p[0].toUpperCase(),a=+p[1],b=+p[2];
+if(['LOAD','ADD','SUB','SET','LOG','NPRED','STORE','RECALL','JZ','OUT'].includes(op)&&(a<0||a>7)){res.push('Error: Register 0-7');break}
+if(op=='LOAD')R[a]=b;else if(op=='ADD')R[a]+=R[b];else if(op=='SUB')R[a]-=R[b];
+else if(op=='SET')R[a]=R[a]>0?1:0;else if(op=='LOG')R[a]=Math.sign(R[a])*Math.log1p(Math.abs(R[a]));
+else if(op=='NPRED')R[a]=1/(1+Math.exp(-(R[0]+R[1])));
+else if(op=='STORE'){if(b<0||b>255){res.push('Error: Memory 0-255');break}M[b]=R[a]}
+else if(op=='RECALL')R[a]=M[b];else if(op=='JZ'){if(R[a]==0)pc=b-1}
+else if(op=='OUT')res.push('OUT R'+a+' = '+R[a]);
+else if(op=='CLOCK')res.push(JSON.stringify({time:clock.textContent,date:date.textContent,location:'Mwanza City, Tanzania',timezone_label:'Africa'}));
+else if(op=='BRAIN')res.push(paths.join('\n'));
+else if(op=='HALT'){res.push('HALT');break}
+else{res.push('Error: Invalid instruction '+op);break}}
+res.push('Registers: '+R.join(', '));out.textContent=res.join('\n')}
+function train(){let w1=[[.5,-.3],[.2,.8]],w2=[.6,-.4],sig=x=>1/(1+Math.exp(-x)),data=[[[0,0],0],[[0,1],1],[[1,0],1],[[1,1],0]];
+for(let e=0;e<500;e++)for(let[x,y]of data){let h=[sig(x[0]*w1[0][0]+x[1]*w1[1][0]),sig(x[0]*w1[0][1]+x[1]*w1[1][1])],o=sig(h[0]*w2[0]+h[1]*w2[1]),d=(y-o)*o*(1-o),old=[...w2],dh=[d*old[0]*h[0]*(1-h[0]),d*old[1]*h[1]*(1-h[1])];
+w2[0]+=.5*d*h[0];w2[1]+=.5*d*h[1];for(let i=0;i<2;i++)for(let j=0;j<2;j++)w1[j][i]+=.5*dh[i]*x[j]}
+out.textContent='NeuralCore trained: 2 inputs, 2 hidden, 1 output\nWeights: '+JSON.stringify({w1,w2})}
+let tries=0;function secure(){if(tries>=3){sec.textContent='Locked: majaribio 3 yameisha';return}
+if(token.value.length>=8){sec.textContent='Token imepokelewa, inasubiri uhakiki wa server';tries=0}
+else{tries++;sec.textContent='Token si sahihi: jaribio '+tries+'/3'}}
 </script></body></html>
