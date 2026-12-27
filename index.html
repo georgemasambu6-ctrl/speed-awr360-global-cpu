@@ -6,17 +6,18 @@
 </head><body>
 <h1>🌍 SPEED AWR360 GLOBAL</h1>
 <h2>Jisajili</h2>
-<input id="name" placeholder="Jina lako">
-<input id="email" placeholder="Email">
-<input id="pass" type="password" placeholder="Password">
+<input id="fullname" placeholder="Jina lako">
+<input id="regemail" placeholder="Email">
+<input id="regpass" type="password" placeholder="Password">
 <button onclick="reg()">Jisajili</button>
 <h2>Ingia</h2>
-<input id="email2" placeholder="Email">
-<input id="pass2" type="password" placeholder="Password">
+<input id="logemail" placeholder="Email">
+<input id="logpass" type="password" placeholder="Password">
 <button onclick="log()">Ingia</button>
 <p id="msg"></p>
 <script>
-async function post(u,d){let r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let j=await r.json();msg.textContent=j.message}
-function reg(){post('/register',{name:name.value,email:email.value,password:pass.value})}
-function log(){post('/login',{email:email2.value,password:pass2.value})}
+const v=id=>document.getElementById(id).value.trim();
+async function post(u,d){document.getElementById('msg').textContent='Subiri...';try{let r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let j=await r.json();document.getElementById('msg').textContent=j.message;alert(j.message)}catch(e){alert('Hitilafu: '+e.message)}}
+function reg(){post('/register',{name:v('fullname'),email:v('regemail'),password:v('regpass')})}
+function log(){post('/login',{email:v('logemail'),password:v('logpass')})}
 </script></body></html>
