@@ -1,27 +1,33 @@
 <!DOCTYPE html>
 <html lang="sw"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SPEED AWR360 GLOBAL</title>
-<style>body{font-family:Arial;background:#0b1220;color:#fff;text-align:center;padding:20px}input{display:block;width:90%;max-width:350px;margin:10px auto;padding:14px;border-radius:10px;border:0}button{background:#00c853;color:#fff;padding:14px 30px;border:0;border-radius:10px;font-size:18px;margin:5px}.card{background:#16213a;padding:20px;border-radius:15px;max-width:400px;margin:15px auto}</style>
+<title>@speed_awr360° GLOBAL CPU</title>
+<style>body{font-family:Arial;background:#001a4d;color:#fff;text-align:center;padding:15px}h1{color:#ffd700}input,select{display:block;width:92%;max-width:360px;margin:10px auto;padding:14px;border-radius:10px;border:0}button{background:#ffd700;color:#001a4d;font-weight:bold;padding:14px 30px;border:0;border-radius:10px;font-size:18px}.card{background:#002b7a;border:1px solid #ffd700;padding:18px;border-radius:15px;max-width:420px;margin:15px auto}#clock{color:#ffd700;font-size:34px;font-weight:bold}</style>
 </head><body>
-<h1>🌍 SPEED AWR360 GLOBAL</h1>
+<h1>@speed_awr360<sup>°</sup><br>GLOBAL<br>CPU.</h1>
+<h2>WELCOME TO @speed_awr360<sup>°</sup> GLOBAL CPU</h2>
+<div class="card"><div id="clock">--:--:--</div><div id="date"></div><div>Mwanza City, Tanzania — Africa</div></div>
+<select id="lang"></select>
 <div id="auth">
 <div class="card"><h2>Jisajili</h2>
-<input id="fullname" placeholder="Jina lako">
-<input id="regemail" placeholder="Email">
+<select id="category"><option>Personal Account</option><option>Government Enterprise</option><option>Corporate Enterprise</option><option>Special Free Access</option></select>
+<input id="fullname" placeholder="Jina lako"><input id="regemail" placeholder="Email">
 <input id="regpass" type="password" placeholder="Password">
 <button onclick="reg()">Jisajili</button></div>
 <div class="card"><h2>Ingia</h2>
-<input id="logemail" placeholder="Email">
-<input id="logpass" type="password" placeholder="Password">
-<button onclick="log()">Ingia</button></div>
-<p id="msg"></p></div>
-<div id="dash" style="display:none" class="card">
-<h2 id="welcome"></h2><p>Dashboard yako iko tayari ✅</p>
+<input id="logemail" placeholder="Email"><input id="logpass" type="password" placeholder="Password">
+<button onclick="log()">Ingia</button></div><p id="msg"></p></div>
+<div id="dash" style="display:none" class="card"><h2 id="welcome"></h2>
+<p id="info"></p><p>Subscription: Haijalipwa / Special Free Access inasubiri uhakiki</p>
+<p>CRDB Lipa Namba: <b>10055686</b><br>GARAJI JOSEPH MASAMBU<br>TSh 20,000 / mwezi</p>
 <button onclick="location.reload()">Toka</button></div>
 <script>
+const langs=["English","Kiswahili","French","Spanish","Portuguese","Arabic","Chinese (Mandarin)","Japanese","Hindi","German","Russian","Italian","Korean","Turkish","Dutch","Bengali","Urdu","Persian (Farsi)","Hebrew","Indonesian","Malay","Thai","Vietnamese","Filipino","Burmese","Nepali","Tamil","Telugu","Punjabi","Greek","Polish","Ukrainian","Swedish","Norwegian","Danish","Finnish","Czech","Romanian","Amharic","Hausa","Zulu","Xhosa","Shona","Sesotho","Yoruba","Igbo","Somali","Oromo","Kinyarwanda","Kirundi"];
+let L=document.getElementById('lang');langs.forEach(x=>L.innerHTML+='<option>'+x+'</option>');
+L.value=localStorage.lang||'Kiswahili';L.onchange=()=>localStorage.lang=L.value;
+setInterval(()=>{let n=new Date(),o={timeZone:'Africa/Dar_es_Salaam'};clock.textContent=n.toLocaleTimeString('en-GB',{...o,hour12:false});date.textContent=n.toLocaleDateString('en-GB',{...o,weekday:'long',day:'numeric',month:'long',year:'numeric'})},1000);
 const v=id=>document.getElementById(id).value.trim();
-async function post(u,d){let m=document.getElementById('msg');m.textContent='Subiri...';try{let r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let j=await r.json();m.textContent=j.message;alert(j.message);if(j.message.includes('Karibu')){document.getElementById('auth').style.display='none';document.getElementById('dash').style.display='block';document.getElementById('welcome').textContent=j.message}}catch(e){alert('Hitilafu: '+e.message)}}
-function reg(){if(!v('fullname')||!v('regemail')||!v('regpass'))return alert('Jaza sehemu zote');post('/register',{name:v('fullname'),email:v('regemail'),password:v('regpass')})}
-function log(){if(!v('logemail')||!v('logpass'))return alert('Jaza email na password');post('/login',{email:v('logemail'),password:v('logpass')})}
+async function post(u,d){msg.textContent='Subiri...';let r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let j=await r.json();msg.textContent=j.message;alert(j.message);if(j.message.includes('Karibu')){auth.style.display='none';dash.style.display='block';welcome.textContent=j.message;info.textContent='Lugha: '+L.value+' | Akaunti: '+category.value}}
+function reg(){post('/register',{name:v('fullname'),email:v('regemail'),password:v('regpass'),category:category.value,language:L.value})}
+function log(){post('/login',{email:v('logemail'),password:v('logpass')})}
 </script></body></html>
