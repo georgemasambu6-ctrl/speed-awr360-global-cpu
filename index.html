@@ -1,1 +1,22 @@
-
+<!DOCTYPE html>
+<html lang="sw"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPEED AWR360 GLOBAL</title>
+<style>body{font-family:Arial;background:#0b1220;color:#fff;text-align:center;padding:20px}input{display:block;width:90%;max-width:350px;margin:10px auto;padding:14px;border-radius:10px;border:0}button{background:#00c853;color:#fff;padding:14px 30px;border:0;border-radius:10px;font-size:18px}</style>
+</head><body>
+<h1>🌍 SPEED AWR360 GLOBAL</h1>
+<h2>Jisajili</h2>
+<input id="name" placeholder="Jina lako">
+<input id="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="reg()">Jisajili</button>
+<h2>Ingia</h2>
+<input id="email2" placeholder="Email">
+<input id="pass2" type="password" placeholder="Password">
+<button onclick="log()">Ingia</button>
+<p id="msg"></p>
+<script>
+async function post(u,d){let r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let j=await r.json();msg.textContent=j.message}
+function reg(){post('/register',{name:name.value,email:email.value,password:pass.value})}
+function log(){post('/login',{email:email2.value,password:pass2.value})}
+</script></body></html>
