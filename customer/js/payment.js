@@ -1,17 +1,9 @@
-// Payment request. Real verification happens in the backend.
-document.getElementById("payBtn").addEventListener("click", async () => {
-  const amount = document.getElementById("amount").value.trim();
-  const phone = document.getElementById("payPhone").value.trim();
+// Payment + Special Free request.
+async function startPayment(type) {
   const token = localStorage.getItem("customerToken");
+  if (!token) return alert("Tafadhali ingia kwanza kwenye Karibu Tena.");
 
-  if (!token) {
-    alert("Tafadhali ingia kwanza kwenye Karibu Tena.");
-    return;
-  }
-  if (!amount || !phone) {
-    alert("Weka kiasi na namba ya simu.");
-    return;
-  }
+  const months = document.getElementById("months").value;
 
   try {
     const res = await fetch("/api/payment/start", {
@@ -20,13 +12,18 @@ document.getElementById("payBtn").addEventListener("click", async () => {
         "Content-Type": "application/json",
         "Authorization": "Bearer " + token
       },
-      body: JSON.stringify({ amount, phone })
+      body: JSON.stringify({ type, months })
     });
     const result = await res.json();
-    if (!res.ok) throw new Error(result.message || "Malipo yameshindikana kuanza");
-
-    alert(result.message || "Ombi la malipo limetumwa. Thibitisha kwenye simu yako.");
+    if (!res.ok) throw new Error(result.message || "Imeshindikana");
+    alert(result.message || "Ombi limepokelewa.");
   } catch (err) {
     alert(err.message);
   }
-});
+}
+
+document.getElementById("paidButton")
+  .addEventListener("click", () => startPayment("paid"));
+
+document.getElementById("specialFreeButton")
+  .addEventListener("click", () => startPayment("special-free"));
