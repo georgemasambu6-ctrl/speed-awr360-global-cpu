@@ -1,9 +1,9 @@
-// Customer login: Karibu Tena. Password is checked by backend only.
+// Customer login: Karibu Tena.
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const data = {
-    emailOrPhone: document.getElementById("loginId").value.trim(),
+    emailOrPhone: document.getElementById("loginEmail").value.trim(),
     password: document.getElementById("loginPassword").value
   };
 
@@ -20,6 +20,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     localStorage.setItem("customerName", result.name || "");
     alert("Karibu Tena " + (result.name || ""));
     e.target.reset();
+    if (window.showDashboard) window.showDashboard();
   } catch (err) {
     alert(err.message);
   }
