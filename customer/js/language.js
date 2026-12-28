@@ -10,18 +10,18 @@ const translations = {
   hi: "Speed AWR360 Global में आपका स्वागत है"
 };
 
-document.getElementById("languageSelect")
-  .addEventListener("change", (e) => {
-    const lang = e.target.value;
-    document.getElementById("welcomeText").textContent =
-      translations[lang] || translations.sw;
-    localStorage.setItem("language", lang);
-  });
+const languageSelect = document.getElementById("language");
+const welcomeText = document.getElementById("welcome");
 
-// Restore saved language.
-const savedLanguage = localStorage.getItem("language");
-if (savedLanguage && translations[savedLanguage]) {
-  document.getElementById("languageSelect").value = savedLanguage;
-  document.getElementById("welcomeText").textContent =
-    translations[savedLanguage];
+function setLanguage(lang) {
+  if (!translations[lang]) lang = "sw";
+  languageSelect.value = lang;
+  welcomeText.textContent = translations[lang];
+  localStorage.setItem("language", lang);
 }
+
+languageSelect.addEventListener("change", (e) => {
+  setLanguage(e.target.value);
+});
+
+setLanguage(localStorage.getItem("language") || "sw");
