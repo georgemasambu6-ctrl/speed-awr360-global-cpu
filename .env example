@@ -1,0 +1,7 @@
+# Copy to .env on the server only. NEVER put real secrets here.
+PORT=3000
+JWT_SECRET=change_this_on_server_only
+DATABASE_URL=
+PAYMENT_API_KEY=
+PAYMENT_API_SECRET=
+OWNER_EMAIL=
