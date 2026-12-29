@@ -24,8 +24,7 @@ button{width:100%;padding:14px;margin-top:14px;border:0;border-radius:10px;backg
 .hidden{display:none}.msg{text-align:center;font-weight:bold;line-height:1.5}
 .founder{border:2px solid #ffd700}
 .pay-box{text-align:center;border:2px solid #ffd700;box-shadow:none}
-.amount{font-size:26px;font-weight:900}
-.lipa{font-size:21px;line-height:1.6}
+.amount{font-size:26px;font-weight:900}.lipa{font-size:21px;line-height:1.6}
 footer{max-width:560px;margin:24px auto;padding:20px;background:#000d2b;border-top:3px solid #ffd700;line-height:1.7}
 footer h2,footer h3{color:#ffd21f}footer a{color:#8ec5ff}
 </style>
@@ -41,14 +40,14 @@ footer h2,footer h3{color:#ffd21f}footer a{color:#8ec5ff}
 <div class="card"><label data-i18n>Chagua Lugha / Select Language: Lugha 50</label><select id="langEl"></select><p class="msg" id="langMsg"></p></div>
 
 <div class="card founder">
-<h2>👆 Fingerprint</h2><h2 id="tFounderTitle"></h2><p id="tFounderText"></p>
+<h2>👆 <span data-i18n-en>Fingerprint</span></h2><h2 id="tFounderTitle"></h2><p id="tFounderText"></p>
 <button id="regFinger" data-i18n>Sajili Fingerprint Yangu</button>
 <button id="checkFinger" data-i18n>Thibitisha kwa Fingerprint</button>
 <p class="msg" id="fingerMsg"></p>
 </div>
 
 <div class="card founder hidden" id="editBox">
-<h2 data-i18n>✏️ Hariri Kila Kitu</h2><h2>Founder and CEO</h2>
+<h2 data-i18n>✏️ Hariri Kila Kitu</h2><h2 id="editFounderTitle"></h2>
 <label>Praise</label><textarea id="ePraise" rows="3"></textarea>
 <label data-i18n>Logo (jina la picha)</label><input id="eLogo">
 <label>Welcome</label><textarea id="eWelcome" rows="2"></textarea>
@@ -59,16 +58,16 @@ footer h2,footer h3{color:#ffd21f}footer a{color:#8ec5ff}
 <label data-i18n>Kichwa cha Footer</label><input id="eFooterTitle">
 <label data-i18n>Jina la Kampuni</label><input id="eCompany">
 <label data-i18n>Jina Kamili</label><input id="eName">
-<label>Also Known As</label><input id="eAka">
+<label data-i18n-en>Also Known As</label><input id="eAka">
 <label data-i18n>Mji / Nchi</label><input id="eCity">
 <label>Email</label><input id="eEmail" type="email">
-<label>Phone / WhatsApp</label><textarea id="ePhone" rows="2"></textarea>
+<label data-i18n-en>Phone / WhatsApp</label><textarea id="ePhone" rows="2"></textarea>
 <label data-i18n>Kituo</label><input id="eCenter">
-<label>BRELA Registration Number</label><input id="eBrela">
-<label>Business Activity</label><input id="eActivity">
+<label data-i18n-en>BRELA Registration Number</label><input id="eBrela">
+<label data-i18n-en>Business Activity</label><input id="eActivity">
 <label>TRA TIN</label><input id="eTin">
 <label data-i18n>Bei ya Mwezi 1 (TSh)</label><input id="ePrice" type="number">
-<label>CRDB Lipa Namba</label><input id="eLipa">
+<label data-i18n-en>CRDB Lipa Number</label><input id="eLipa">
 <label data-i18n>Jina la Lipa Namba</label><input id="eLipaName">
 <label data-i18n>Picha ya Lipa Namba (jina la picha)</label><input id="eQr">
 <label>Copyright</label><textarea id="eCopyright" rows="2"></textarea>
@@ -84,7 +83,7 @@ footer h2,footer h3{color:#ffd21f}footer a{color:#8ec5ff}
 <label>Email</label><input id="regEmail" type="email" required placeholder="Email">
 <label data-i18n>Namba ya Simu</label><input id="regPhone" required placeholder="Namba ya Simu">
 <label data-i18n>Aina ya Akaunti</label>
-<select id="accountType"><option value="paid">Paid</option><option value="special-free">Special Free</option></select>
+<select id="accountType"><option value="paid" data-i18n-en>Paid</option><option value="special-free" data-i18n-en>Special Free</option></select>
 <label>Password</label><input id="regPass" type="password" required minlength="8" placeholder="Password">
 <small data-i18n>Itumie herufi 8 au zaidi, changanya herufi na namba.</small>
 <button data-i18n>Jisajili</button>
@@ -98,37 +97,42 @@ footer h2,footer h3{color:#ffd21f}footer a{color:#8ec5ff}
 </div>
 
 <div class="card hidden" id="dash">
-<h2>Dashboard</h2>
+<h2 data-i18n-en>Dashboard</h2>
 <p><span data-i18n>Karibu</span>, <b id="userName"></b></p>
 <p id="userEmail"></p><p id="subscriptionStatus"></p>
 <label data-i18n>Muda</label>
-<select id="months"><option value="1">1 Month</option><option value="3">3 Months</option><option value="6">6 Months</option><option value="12">12 Months</option></select>
+<select id="months">
+<option value="1" data-i18n-en>1 Month</option><option value="3" data-i18n-en>3 Months</option>
+<option value="6" data-i18n-en>6 Months</option><option value="12" data-i18n-en>12 Months</option>
+</select>
 <button id="paidBtn" type="button" data-i18n>Lipa / Paid</button>
-<button id="specialFreeBtn" type="button">Special Free</button>
+<button id="specialFreeBtn" type="button" data-i18n-en>Special Free</button>
 <label>Access Link</label>
 <input id="accessLink" readonly placeholder="Access link yako itaonekana hapa">
-<button id="copyLink" type="button" data-i18n>Copy Access Link</button>
+<button id="copyLink" type="button" data-i18n-en>Copy Access Link</button>
 <p id="deviceStatus"></p>
 <button id="logout" data-i18n>Toka</button>
 </div>
 
 <div class="card pay-box hidden" id="payBox">
-<p class="amount">Amount: TSh <span id="payAmount">20,000</span></p>
+<p class="amount"><span data-i18n-en>Amount</span>: TSh <span id="payAmount">20,000</span></p>
 <h3 data-i18n>Scan QR hii ya CRDB Lipa Namba kulipa:</h3>
 <img class="paid-qr" id="payQr" src="../IMG_20261228_000249.jpg" alt="CRDB Lipa Namba">
-<p class="lipa">CRDB Lipa Namba: <b id="payLipa"></b><br><span id="payLipaName"></span></p>
+<p class="lipa"><span data-i18n-en>CRDB Lipa Number</span>: <b id="payLipa"></b><br><span id="payLipaName"></span></p>
 <p data-i18n>Baada ya benki kuthibitisha, mfumo utaonyesha UMELIPA na receipt yenye Receipt QR. Receipt QR si ya kulipia.</p>
 </div>
 
 <footer>
 <h2 id="fFooterTitle"></h2><p id="fCompany"></p>
-<h3>Founder and CEO</h3>
-<p><span id="fName"></span><br>Also Known As <span id="fAka"></span></p>
+<h3 id="fFounderTitle"></h3>
+<p><span id="fName"></span><br><span data-i18n-en>Also Known As</span> <span id="fAka"></span></p>
 <p id="fCity"></p>
 <p>Email: <a id="fEmailLink" href="#"><span id="fEmail"></span></a></p>
-<p>Phone / WhatsApp: <span id="fPhone"></span></p>
+<p><span data-i18n-en>Phone / WhatsApp</span>: <span id="fPhone"></span></p>
 <p id="fCenter"></p>
-<p>BRELA Registration Number: <span id="fBrela"></span><br>Business Activity: <span id="fActivity"></span><br>TRA TIN: <span id="fTin"></span></p>
+<p><span data-i18n-en>BRELA Registration Number</span>: <span id="fBrela"></span><br>
+<span data-i18n-en>Business Activity</span>: <span id="fActivity"></span><br>
+TRA TIN: <span id="fTin"></span></p>
 <p id="fCopyright" style="white-space:pre-line"></p>
 </footer>
 
@@ -155,7 +159,8 @@ function getInfo(){
 function loadInfo(){
  let i=getInfo();
  tPraise.textContent=i.praise;tLogo.src=i.logo;tWelcome.textContent=i.welcome;tSlogan.textContent=i.slogan;
- tClockPlace.textContent=i.clockPlace;tFounderTitle.textContent=i.founderTitle;tFounderText.textContent=i.founderText;
+ tClockPlace.textContent=i.clockPlace;tFounderTitle.textContent=i.founderTitle;editFounderTitle.textContent=i.founderTitle;
+ fFounderTitle.textContent=i.founderTitle;tFounderText.textContent=i.founderText;
  fFooterTitle.textContent=i.footerTitle;fCompany.textContent=i.company;fName.textContent=i.name;fAka.textContent=i.aka;
  fCity.textContent=i.city;fEmail.textContent=i.email;fEmailLink.href="mailto:"+i.email;fPhone.textContent=i.phone;
  fCenter.textContent=i.center;fBrela.textContent=i.brela;fActivity.textContent=i.activity;fTin.textContent=i.tin;
@@ -178,43 +183,71 @@ saveInfo.onclick=async()=>{
  activity:eActivity.value,tin:eTin.value,price:ePrice.value,lipa:eLipa.value.trim(),
  lipaName:eLipaName.value,qr:eQr.value.trim(),copyright:eCopyright.value};
  localStorage.setItem("founderInfo",JSON.stringify(i));loadInfo();await applyLang();
- editMsg.textContent="✅ Kila kitu kimehifadhiwa / Saved.";window.scrollTo({top:0,behavior:"smooth"});
+ editMsg.textContent="✅";window.scrollTo({top:0,behavior:"smooth"});
 };
-resetInfo.onclick=async()=>{localStorage.removeItem("founderInfo");loadInfo();await applyLang();editMsg.textContent="Taarifa za awali zimerudishwa."};
+resetInfo.onclick=async()=>{localStorage.removeItem("founderInfo");loadInfo();await applyLang();editMsg.textContent="✅"};
+
 const langs=[["sw","Kiswahili"],["en","English"],["fr","Français"],["ar","العربية"],["es","Español"],["pt","Português"],["de","Deutsch"],["it","Italiano"],["nl","Nederlands"],["ru","Русский"],["zh","中文"],["ja","日本語"],["ko","한국어"],["hi","हिन्दी"],["ur","اردو"],["tr","Türkçe"],["pl","Polski"],["sv","Svenska"],["da","Dansk"],["no","Norsk"],["fi","Suomi"],["cs","Čeština"],["sk","Slovenčina"],["hu","Magyar"],["ro","Română"],["bg","Български"],["el","Ελληνικά"],["he","עברית"],["fa","فارسی"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["th","ไทย"],["vi","Tiếng Việt"],["tl","Filipino"],["uk","Українська"],["hr","Hrvatski"],["sr","Српски"],["lt","Lietuvių"],["lv","Latviešu"],["et","Eesti"],["sl","Slovenščina"],["ga","Gaeilge"],["cy","Cymraeg"],["eu","Euskara"],["ca","Català"],["gl","Galego"],["is","Íslenska"],["mt","Malti"],["sq","Shqip"],["hy","Հայերեն"]];
 langs.forEach(([v,t])=>{let o=document.createElement("option");o.value=v;o.textContent=t;langEl.appendChild(o)});
 langEl.value=localStorage.getItem("lang")||"sw";
-async function translate(text,lang){
- if(!text||lang==="sw")return text;
- let key="tr2_"+lang+"_"+text,saved=localStorage.getItem(key);if(saved)return saved;
- try{let r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+"&langpair=sw|"+lang);
- let j=await r.json(),out=(j.responseData&&j.responseData.translatedText)||text;
- if(out&&!out.includes("INVALID"))localStorage.setItem(key,out);return out}catch(e){return text}
+
+async function translate(text,lang,from){
+ if(!text||lang===from)return text;
+ let key="tr3_"+from+"_"+lang+"_"+text,saved=localStorage.getItem(key);if(saved)return saved;
+ try{
+  let r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+"&langpair="+from+"|"+lang);
+  let j=await r.json(),out=(j.responseData&&j.responseData.translatedText)||text;
+  if(out&&!out.includes("INVALID"))localStorage.setItem(key,out);
+  return out;
+ }catch(e){return text}
 }
 async function applyLang(){
  let lang=langEl.value;localStorage.setItem("lang",lang);document.documentElement.lang=lang;
- document.documentElement.dir=["ar","ur","fa","he"].includes(lang)?"rtl":"ltr";loadInfo();
- if(lang==="sw"){langMsg.textContent="";return}
- langMsg.textContent="...";let jobs=[];
- document.querySelectorAll("[data-i18n]").forEach(el=>{if(!el.dataset.original)el.dataset.original=el.textContent.trim();jobs.push(translate(el.dataset.original,lang).then(v=>el.textContent=v))});
- document.querySelectorAll("[placeholder]").forEach(el=>{if(!el.dataset.original)el.dataset.original=el.placeholder;jobs.push(translate(el.dataset.original,lang).then(v=>el.placeholder=v))});
- let i=getInfo();[[tSlogan,i.slogan],[tClockPlace,i.clockPlace],[tFounderText,i.founderText]].forEach(([el,text])=>jobs.push(translate(text,lang).then(v=>el.textContent=v)));
- await Promise.all(jobs);langMsg.textContent="✅";
+ document.documentElement.dir=["ar","ur","fa","he"].includes(lang)?"rtl":"ltr";
+ loadInfo();tick();langMsg.textContent=lang==="sw"?"":"...";
+ let jobs=[];
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  if(!el.dataset.original)el.dataset.original=el.textContent.trim();
+  jobs.push(translate(el.dataset.original,lang,"sw").then(v=>el.textContent=v));
+ });
+ document.querySelectorAll("[data-i18n-en]").forEach(el=>{
+  if(!el.dataset.original)el.dataset.original=el.textContent.trim();
+  jobs.push(translate(el.dataset.original,lang,"en").then(v=>el.textContent=v));
+ });
+ document.querySelectorAll("[placeholder]").forEach(el=>{
+  if(!el.dataset.original)el.dataset.original=el.placeholder;
+  jobs.push(translate(el.dataset.original,lang,"sw").then(v=>el.placeholder=v));
+ });
+ let i=getInfo();
+ [[tPraise,i.praise,"en"],[tWelcome,i.welcome,"en"],[tSlogan,i.slogan,"sw"],
+  [tClockPlace,i.clockPlace,"en"],[tFounderTitle,i.founderTitle,"en"],
+  [editFounderTitle,i.founderTitle,"en"],[fFounderTitle,i.founderTitle,"en"],
+  [tFounderText,i.founderText,"sw"],[fFooterTitle,i.footerTitle,"en"],
+  [fCity,i.city,"en"],[fCenter,i.center,"en"],[fActivity,i.activity,"en"],
+  [fCopyright,i.copyright,"en"]
+ ].forEach(([el,text,from])=>jobs.push(translate(text,lang,from).then(v=>el.textContent=v)));
+ await Promise.all(jobs);langMsg.textContent=lang==="sw"?"":"✅";
 }
-langEl.onchange=applyLang;applyLang();
-function tick(){let now=new Date(),opt={timeZone:"Africa/Dar_es_Salaam"};clock.textContent=now.toLocaleTimeString("en-GB",opt);date.textContent=now.toLocaleDateString("en-GB",{...opt,weekday:"long",day:"numeric",month:"long",year:"numeric"})}
-tick();setInterval(tick,1000);
+langEl.onchange=applyLang;
+function tick(){
+ let now=new Date(),lang=langEl.value||"sw",opt={timeZone:"Africa/Dar_es_Salaam"};
+ clock.textContent=now.toLocaleTimeString("en-GB",opt);
+ try{date.textContent=now.toLocaleDateString(lang,{...opt,weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+ catch(e){date.textContent=now.toLocaleDateString("en-GB",{...opt,weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+}
+tick();setInterval(tick,1000);applyLang();
+
 function bufToB64(buf){return btoa(String.fromCharCode(...new Uint8Array(buf)))}
 function b64ToBuf(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer}
-regFinger.onclick=async()=>{try{if(!window.PublicKeyCredential)throw new Error("Fingerprint haikubaliki kwenye browser hii.");
+regFinger.onclick=async()=>{try{if(!window.PublicKeyCredential)throw new Error("Fingerprint");
  let cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:"@speed_awr360 GLOBAL CPU"},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:"founder",displayName:"Founder and CEO"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"preferred"},timeout:60000}});
- localStorage.setItem("founderCred",bufToB64(cred.rawId));fingerMsg.textContent="✅ Fingerprint imesajiliwa."}catch(e){fingerMsg.textContent=e.message}};
-checkFinger.onclick=async()=>{try{let id=localStorage.getItem("founderCred");if(!id){fingerMsg.textContent="Kwanza sajili Fingerprint yako.";return}
+ localStorage.setItem("founderCred",bufToB64(cred.rawId));fingerMsg.textContent="✅ Fingerprint"}catch(e){fingerMsg.textContent=e.message}};
+checkFinger.onclick=async()=>{try{let id=localStorage.getItem("founderCred");if(!id){fingerMsg.textContent="Fingerprint";return}
  await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:"public-key",id:b64ToBuf(id)}],userVerification:"required",timeout:60000}});
- fingerMsg.textContent="✅ Imethibitishwa: Wewe ndiye Founder and CEO.";
+ fingerMsg.textContent="✅ Founder and CEO";
  editBox.classList.remove("hidden");authBox.classList.add("hidden");dash.classList.remove("hidden");
  userName.textContent="Founder and CEO George Masambu";userEmail.textContent="";editBox.scrollIntoView({behavior:"smooth"});
-}catch(e){fingerMsg.textContent="Haijathibitishwa: "+e.message}};
+}catch(e){fingerMsg.textContent=e.message}};
 tabReg.onclick=()=>{regForm.classList.remove("hidden");logForm.classList.add("hidden");tabReg.classList.add("active");tabLog.classList.remove("active")};
 tabLog.onclick=()=>{logForm.classList.remove("hidden");regForm.classList.add("hidden");tabLog.classList.add("active");tabReg.classList.remove("active")};
 async function hash(text){let buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}
@@ -223,14 +256,14 @@ function saveUsers(u){localStorage.setItem("users",JSON.stringify(u))}
 function makeAccess(user){if(!user.token)user.token=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");return location.origin+location.pathname+"?access="+user.token}
 function showDash(user){authBox.classList.add("hidden");dash.classList.remove("hidden");userName.textContent=user.name;userEmail.textContent=user.email;subscriptionStatus.textContent=user.status||"";accessLink.value=user.status?makeAccess(user):""}
 regForm.onsubmit=async e=>{e.preventDefault();
- if(!/[0-9]/.test(regPass.value)||!/[A-Za-z]/.test(regPass.value)){msg.textContent="Password ichanganye herufi na namba.";return}
+ if(!/[0-9]/.test(regPass.value)||!/[A-Za-z]/.test(regPass.value)){msg.textContent="Password 8+";return}
  let users=getUsers(),email=regEmail.value.trim().toLowerCase();
- if(users.find(u=>u.email===email)){msg.textContent="Email hii tayari imesajiliwa. Ingia.";return}
+ if(users.find(u=>u.email===email)){msg.textContent="Email";return}
  let user={name:regName.value.trim(),email,phone:regPhone.value.trim(),accountType:accountType.value,pass:await hash(regPass.value),status:"",token:""};
  users.push(user);saveUsers(users);sessionStorage.setItem("session",email);showDash(user)};
 logForm.onsubmit=async e=>{e.preventDefault();
  let user=getUsers().find(u=>u.email===logEmail.value.trim().toLowerCase()||u.phone===logEmail.value.trim());
- if(!user||user.pass!==await hash(logPass.value)){msg.textContent="Email au Password si sahihi.";return}
+ if(!user||user.pass!==await hash(logPass.value)){msg.textContent="Email / Password";return}
  sessionStorage.setItem("session",user.email);showDash(user)};
 logout.onclick=()=>{sessionStorage.removeItem("session");location.reload()};
 let su=getUsers().find(u=>u.email===sessionStorage.getItem("session"));if(su)showDash(su);
@@ -240,11 +273,11 @@ function updateCurrent(status){
  if(user){user.status=status;accessLink.value=makeAccess(user);saveUsers(users)}
  else accessLink.value=location.origin+location.pathname;
 }
-paidBtn.onclick=()=>{loadInfo();payBox.classList.remove("hidden");updateCurrent("Paid: "+months.value+" Month(s) - Subiri uthibitisho wa benki");payBox.scrollIntoView({behavior:"smooth"})};
-specialFreeBtn.onclick=()=>{payBox.classList.add("hidden");updateCurrent("Special Free: Inasubiri kuidhinishwa na Founder.")};
-copyLink.onclick=async()=>{if(!accessLink.value){deviceStatus.textContent="Kwanza chagua Paid au Special Free.";return}
+paidBtn.onclick=()=>{loadInfo();applyLang();payBox.classList.remove("hidden");updateCurrent("Paid: "+months.value);payBox.scrollIntoView({behavior:"smooth"})};
+specialFreeBtn.onclick=()=>{payBox.classList.add("hidden");updateCurrent("Special Free")};
+copyLink.onclick=async()=>{if(!accessLink.value){deviceStatus.textContent="Access Link";return}
  accessLink.select();try{await navigator.clipboard.writeText(accessLink.value)}catch(e){document.execCommand("copy")}
- deviceStatus.textContent="✅ Access link imenakiliwa."};
+ deviceStatus.textContent="✅ Access Link"};
 </script>
 </body>
 </html>
