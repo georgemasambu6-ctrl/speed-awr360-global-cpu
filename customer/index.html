@@ -38,7 +38,7 @@ footer h2,footer h3{color:#ffd21f}footer a{color:#8ec5ff}
 <p class="slogan" id="tSlogan"></p>
 </header>
 <div class="clock-card"><div id="clock">--:--:--</div><div id="date"></div><p id="tClockPlace"></p></div>
-<div class="card"><label data-i18n>Chagua Lugha / Select Language: Lugha 50</label><select id="langEl"></select><p class="msg" id="langMsg"></p></div>
+<div class="card"><label data-i18n>Chagua Lugha / Select Language: Lugha 80</label><select id="langEl"></select><p class="msg" id="langMsg"></p></div>
 
 <div class="card founder">
 <h2>👆 <span data-i18n-en>Fingerprint</span></h2><h2 id="tFounderTitle"></h2><p id="tFounderText"></p>
@@ -191,7 +191,7 @@ saveInfo.onclick=async()=>{
 };
 resetInfo.onclick=async()=>{localStorage.removeItem("founderInfo");loadInfo();await applyLang();editMsg.textContent="✅"};
 
-const langs=[["sw","Kiswahili"],["en","English"],["fr","Français"],["ar","العربية"],["es","Español"],["pt","Português"],["de","Deutsch"],["it","Italiano"],["nl","Nederlands"],["ru","Русский"],["zh","中文"],["ja","日本語"],["ko","한국어"],["hi","हिन्दी"],["ur","اردو"],["tr","Türkçe"],["pl","Polski"],["sv","Svenska"],["da","Dansk"],["no","Norsk"],["fi","Suomi"],["cs","Čeština"],["sk","Slovenčina"],["hu","Magyar"],["ro","Română"],["bg","Български"],["el","Ελληνικά"],["he","עברית"],["fa","فارسی"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["th","ไทย"],["vi","Tiếng Việt"],["tl","Filipino"],["uk","Українська"],["hr","Hrvatski"],["sr","Српски"],["lt","Lietuvių"],["lv","Latviešu"],["et","Eesti"],["sl","Slovenščina"],["ga","Gaeilge"],["cy","Cymraeg"],["eu","Euskara"],["ca","Català"],["gl","Galego"],["is","Íslenska"],["mt","Malti"],["sq","Shqip"],["hy","Հայերեն"]];
+const langs=[["sw","Kiswahili"],["en","English"],["fr","Français"],["ar","العربية"],["es","Español"],["pt","Português"],["de","Deutsch"],["it","Italiano"],["nl","Nederlands"],["ru","Русский"],["zh","中文"],["ja","日本語"],["ko","한국어"],["hi","हिन्दी"],["ur","اردو"],["tr","Türkçe"],["pl","Polski"],["sv","Svenska"],["da","Dansk"],["no","Norsk"],["fi","Suomi"],["cs","Čeština"],["sk","Slovenčina"],["hu","Magyar"],["ro","Română"],["bg","Български"],["el","Ελληνικά"],["he","עברית"],["fa","فارسی"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["th","ไทย"],["vi","Tiếng Việt"],["tl","Filipino"],["uk","Українська"],["hr","Hrvatski"],["sr","Српски"],["lt","Lietuvių"],["lv","Latviešu"],["et","Eesti"],["sl","Slovenščina"],["ga","Gaeilge"],["cy","Cymraeg"],["eu","Euskara"],["ca","Català"],["gl","Galego"],["is","Íslenska"],["mt","Malti"],["sq","Shqip"],["hy","Հայերեն"],["zu","isiZulu"],["xh","isiXhosa"],["af","Afrikaans"],["st","Sesotho"],["tn","Setswana"],["nso","Sepedi"],["ts","Xitsonga"],["ve","Tshivenda"],["ss","siSwati"],["nr","isiNdebele"],["so","Soomaali"],["rw","Kinyarwanda"],["rn","Kirundi"],["lg","Luganda"],["am","አማርኛ"],["ti","ትግርኛ"],["om","Afaan Oromoo"],["ha","Hausa"],["yo","Yorùbá"],["ig","Igbo"],["bm","Bamanankan"],["wo","Wolof"],["ff","Fulfulde"],["ak","Twi"],["ee","Eʋegbe"],["ln","Lingála"],["sn","chiShona"],["ny","Chichewa"],["mg","Malagasy"],["bn","বাংলা"]];
 langs.forEach(([v,t])=>{let o=document.createElement("option");o.value=v;o.textContent=t;langEl.appendChild(o)});
 langEl.value=localStorage.getItem("lang")||"sw";
 
