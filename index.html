@@ -1,94 +1,174 @@
-<!DOCTYPE html><html lang="sw"><head><meta charset="UTF-8">
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>@speed_awr360° GLOBAL CPU</title>
-<style>body{font-family:Arial;background:#001a4d;color:#fff;text-align:center;padding:15px}h2,h3{color:#ffd700}input,select{display:block;width:92%;max-width:390px;margin:10px auto;padding:14px;border-radius:10px;border:0;font-size:16px}button{background:#ffd700;color:#001a4d;font-weight:bold;padding:14px 24px;border:0;border-radius:10px;margin:5px;font-size:16px}.card{background:#002b7a;border:1px solid #ffd700;padding:18px;border-radius:15px;max-width:460px;margin:15px auto}#clock{color:#ffd700;font-size:36px;font-weight:bold}img{display:block;margin:15px auto;width:92%;max-width:360px;border-radius:15px}.left{text-align:left}#password{font-size:26px;color:#ffd700;font-weight:bold;letter-spacing:2px}</style>
-</head><body>
-<p><b>Praise And Glory To God The Father Almighty, Jesus Christ God Almighty, The Holy Spirit God Almighty, Amen.</b></p>
-<img src="https://raw.githubusercontent.com/georgemasambu6-ctrl/speed-awr360-global-cpu/main/IMG-20261227-WA0011%281%29.jpg" alt="@speed_awr360° GLOBAL CPU">
-<h2>WELCOME TO @speed_awr360<sup>°</sup> GLOBAL CPU</h2>
-<div class="card"><div id="clock">--:--:--</div><div id="date"></div><div>Mwanza City, Tanzania : Africa</div></div>
-<p><b>Chagua Lugha / Select Language: Lugha 50 za Kimataifa</b></p>
-<select id="lang">
-<option>English</option><option selected>Kiswahili</option><option>French</option><option>Spanish</option><option>Portuguese</option><option>Arabic</option><option>Chinese (Mandarin)</option><option>Japanese</option><option>Hindi</option><option>German</option>
-<option>Russian</option><option>Italian</option><option>Korean</option><option>Turkish</option><option>Dutch</option><option>Bengali</option><option>Urdu</option><option>Persian (Farsi)</option><option>Hebrew</option><option>Indonesian</option>
-<option>Malay</option><option>Thai</option><option>Vietnamese</option><option>Filipino</option><option>Burmese</option><option>Nepali</option><option>Tamil</option><option>Telugu</option><option>Punjabi</option><option>Greek</option>
-<option>Polish</option><option>Ukrainian</option><option>Swedish</option><option>Norwegian</option><option>Danish</option><option>Finnish</option><option>Czech</option><option>Romanian</option><option>Amharic</option><option>Hausa</option>
-<option>Zulu</option><option>Xhosa</option><option>Shona</option><option>Sesotho</option><option>Yoruba</option><option>Igbo</option><option>Somali</option><option>Oromo</option><option>Kinyarwanda</option><option>Kirundi</option>
-</select>
-<div id="auth">
-<div class="card"><h2>Jisajili</h2>
-<select id="category"><option>Personal Account</option><option>Government Enterprise</option><option>Corporate Enterprise</option><option>Special Free Access</option></select>
-<p>Lengo: Kupanga usimamizi wa Government Enterprise.</p>
-<select id="group"><option>Americas and Europe: USA, UK, Russia</option><option>Asia and Australia: China, Japan, India, Australia</option><option>Middle East: UAE, Israel, Egypt</option><option>East Africa: Ethiopia, Uganda, Kenya, Tanzania</option><option>West and Central Africa: Ghana, Nigeria, Congo-Brazzaville, DR Congo</option><option>Southern Africa: Mozambique, Angola, Zimbabwe, South Africa</option></select>
-<input id="fullname" placeholder="Jina lako"><input id="regemail" placeholder="Email">
-<input id="regpass" type="password" placeholder="Password"><button onclick="reg()">Jisajili</button></div>
-<div class="card"><h2>Ingia</h2><input id="logemail" placeholder="Email">
-<input id="logpass" type="password" placeholder="Password"><button onclick="log()">Ingia</button></div>
-<p id="msg"></p></div>
-<div id="dash" style="display:none">
-<div class="card"><h2 id="welcome"></h2><p id="info"></p>
-<p>Subscription Status: Inasubiri malipo / uhakiki<br>Payment Status: Haijathibitishwa<br>Security Status: Active</p></div>
-<div class="card"><h3>Jinsi ya Kulipa: CRDB BANK PLC</h3>
-<p><b>Bei: TSh 20,000 kwa mwezi kwa mtumiaji mmoja</b></p>
-<select id="months" onchange="price()">
-<option value="1">Mwezi 1: TSh 20,000</option><option value="3">Miezi 3: TSh 60,000</option>
-<option value="6">Miezi 6: TSh 120,000</option><option value="9">Miezi 9: TSh 180,000</option>
-<option value="12">Miezi 12: TSh 240,000</option></select>
-<p id="amount"><b>Kiasi cha kulipa: TSh 20,000</b></p>
-<div class="left">
-<p>1. Fungua App ya benki yako au CRDB.</p><p>2. Chagua <b>Scan QR / Lipa kwa QR</b>.</p>
-<p>3. Scan picha ya Lipa Namba hapa chini.</p><p>4. Andika kiasi ulichochagua, mfano <b>TSh 20,000</b>.</p>
-<p>5. Hakiki jina ni <b>GARAJI JOSEPH MASAMBU</b>.</p><p>6. Thibitisha malipo kwa PIN yako.</p></div>
-<img src="https://raw.githubusercontent.com/georgemasambu6-ctrl/speed-awr360-global-cpu/main/IMG_20261228_000249.jpg" alt="CRDB Lipa Namba QR" style="background:#fff">
-<p>CRDB Lipa Namba: <b>10055686</b><br>GARAJI JOSEPH MASAMBU</p>
-<p>Special Free Access: <b>TSh 0</b> kwa waliothibitishwa.</p></div>
-<div class="card"><h3>Password Yako ya CPU</h3>
-<p id="paystatus">Inasubiri uthibitisho wa benki...</p>
-<p>Password yako ni:</p><p id="password">************</p>
-<p id="passinfo">Ukishalipa na benki ikathibitisha, CPU itakuonyesha UMELIPA na password yako ya herufi 12 yenye herufi kubwa, herufi ndogo na namba, tofauti na ya mtu yeyote. Muda wa malipo ukiisha, password inaisha. Ukilipa tena, utapewa password mpya tofauti.</p>
-<button onclick="checkPayment()">Angalia Malipo Yangu</button></div>
-<div class="card"><h3>Link Yako ya CPU</h3>
-<p>Ukilipa, CPU itaweka password yako ndani ya link hii ikiwa bado kwenye CPU. Copy link hii, iweke kwenye browser ya kifaa chako: desktop, laptop, tablet au smart phone. Ukiweka tu, kifaa chako kinakuwa ON, kwa sababu kimeungana na CPU na kuwa kitu kimoja. CPU inakuwa ON muda wote, na kifaa chako nacho kinakuwa ON kama CPU.</p>
-<input id="cpulink" readonly>
-<button onclick="copyLink()">Copy Link</button><p id="copymsg"></p>
-<p>Au weka password yako ya herufi 12 hapa:</p>
-<input id="cpupass" maxlength="12" placeholder="Password ya herufi 12">
-<button onclick="connectCPU()">Unganisha</button><p id="connectmsg"></p>
-<p>Malipo yakiisha, CPU inakata mawasiliano. Ukilipa tena, utapata link mpya yenye password mpya ndani yake.</p></div>
-<button onclick="location.reload()">Toka</button></div>
-<div class="card"><p>Founder and CEO: George Joseph Masambu<br>pia anajulikana kwa jina la Garaji Joseph Masambu<br>Mwanza City, Tanzania<br>Kazi ni: Technology<br>Jina la Entity ni: The Global Positive Mind Set Center<br>BRELA: 517494 | 13 June 2022<br>TRA TIN NUMBER: 150-263-719<br>TAREHE: 03/FEBRUARY/2021<br>georgemasambu6@gmail.com<br>+255685198068<br>+255744769060<br>+255717314652</p></div>
-<p><b>Praise And Glory To God The Father Almighty, Jesus Christ God Almighty, The Holy Spirit God Almighty, Amen.</b></p>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#fff;text-align:center}
+header{padding:24px 12px}.logo{width:110px;height:110px;border-radius:50%;background:#fff;color:#0b1020;display:flex;align-items:center;justify-content:center;margin:auto;font-weight:bold;padding:10px}
+h1{font-size:28px;margin:16px 0 6px}.clock{font-size:22px;color:#7dd3fc}
+.card{background:#151c33;max-width:520px;margin:16px auto;padding:20px;border-radius:16px;text-align:left}
+label{display:block;margin:12px 0 5px}input,select,button{width:100%;padding:13px;border-radius:10px;border:1px solid #334155;font-size:16px}
+button{background:#0284c7;color:#fff;border:0;font-weight:bold;margin-top:14px;cursor:pointer}
+.tabs{display:flex;gap:8px}.tabs button{background:#334155}.tabs button.active{background:#0284c7}
+.msg{min-height:22px;color:#fbbf24}.hidden{display:none}small{color:#cbd5e1}
+.founder{border:2px solid #f59e0b}.finger{font-size:54px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">@speed_awr360° GLOBAL CPU</div>
+<h1 data-i18n>Karibu @speed_awr360° GLOBAL CPU</h1>
+<p data-i18n>Lengo: Kupanga usimamizi wa mifumo kwa kasi, usalama na ufanisi duniani kote.</p>
+<div class="clock" id="clock">--:--:--</div>
+<div id="date"></div>
+<p>Mwanza City, Tanzania : Africa</p>
+</header>
+
+<div class="card">
+<label data-i18n>Chagua Lugha / Select Language: Lugha 50</label>
+<select id="lang"></select>
+</div>
+
+<div class="card founder">
+<div class="finger">👆</div>
+<h2>Founder and CEO</h2>
+<p data-i18n>Weka kidole chako kuthibitisha kuwa wewe ndiye Founder and CEO.</p>
+<button id="regFinger" data-i18n>Sajili Fingerprint Yangu</button>
+<button id="checkFinger" data-i18n>Thibitisha kwa Fingerprint</button>
+<p class="msg" id="fingerMsg"></p>
+</div>
+
+<div class="card" id="authBox">
+<div class="tabs">
+<button id="tabReg" class="active" data-i18n>Jisajili</button>
+<button id="tabLog" data-i18n>Ingia</button>
+</div>
+<form id="regForm">
+<label data-i18n>Jina lako</label>
+<input id="regName" required placeholder="Jina lako">
+<label>Email</label>
+<input id="regEmail" type="email" required placeholder="Email">
+<label>Password</label>
+<input id="regPass" type="password" required minlength="8" placeholder="Password">
+<small data-i18n>Tumia herufi 8 au zaidi, changanya herufi na namba.</small>
+<button data-i18n>Jisajili</button>
+</form>
+<form id="logForm" class="hidden">
+<label>Email</label>
+<input id="logEmail" type="email" required placeholder="Email">
+<label>Password</label>
+<input id="logPass" type="password" required placeholder="Password">
+<button data-i18n>Ingia</button>
+</form>
+<p class="msg" id="msg"></p>
+</div>
+
+<div class="card hidden" id="dash">
+<h2 data-i18n>Dashboard</h2>
+<p><span data-i18n>Karibu</span>, <b id="userName"></b></p>
+<p id="userEmail"></p>
+<button id="logout" data-i18n>Toka</button>
+</div>
+
 <script>
-var langEl=document.getElementById('lang');langEl.value=localStorage.lang||'Kiswahili';
-langEl.onchange=function(){localStorage.lang=langEl.value;document.dir=['Arabic','Hebrew','Persian (Farsi)','Urdu'].includes(langEl.value)?'rtl':'ltr'};
-function tick(){let n=new Date(),o={timeZone:'Africa/Dar_es_Salaam'};document.getElementById('clock').textContent=n.toLocaleTimeString('en-GB',{...o,hour12:false});document.getElementById('date').textContent=n.toLocaleDateString('en-GB',{...o,weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+const langs=[["sw","Kiswahili"],["en","English"],["fr","Français"],["ar","العربية"],["es","Español"],["pt","Português"],["de","Deutsch"],["it","Italiano"],["nl","Nederlands"],["ru","Русский"],["zh","中文"],["ja","日本語"],["ko","한국어"],["hi","हिन्दी"],["ur","اردو"],["tr","Türkçe"],["pl","Polski"],["sv","Svenska"],["da","Dansk"],["no","Norsk"],["fi","Suomi"],["el","Ελληνικά"],["he","עברית"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["vi","Tiếng Việt"],["th","ไทย"],["fa","فارسی"],["bn","বাংলা"],["ta","தமிழ்"],["te","తెలుగు"],["mr","मराठी"],["gu","ગુજરાતી"],["pa","ਪੰਜਾਬੀ"],["kn","ಕನ್ನಡ"],["ml","മലയാളം"],["si","සිංහල"],["ne","नेपाली"],["am","አማርኛ"],["ha","Hausa"],["yo","Yorùbá"],["ig","Igbo"],["zu","isiZulu"],["xh","isiXhosa"],["so","Soomaali"],["rw","Kinyarwanda"],["lg","Luganda"],["uk","Українська"],["cs","Čeština"],["ro","Română"]];
+const langEl=document.getElementById('lang');
+langs.forEach(l=>{let o=document.createElement('option');o.value=l[0];o.textContent=l[1];langEl.appendChild(o)});
+langEl.value=localStorage.getItem('lang')||'sw';
+
+async function translateOne(text,lang){
+ if(lang=='sw')return text;
+ let key='tr_'+lang+'_'+text,saved=localStorage.getItem(key);
+ if(saved)return saved;
+ let r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair=sw|'+lang);
+ let j=await r.json(),out=j.responseData.translatedText||text;
+ localStorage.setItem(key,out);return out;
+}
+async function applyLang(){
+ let lang=langEl.value;localStorage.setItem('lang',lang);
+ document.documentElement.lang=lang;
+ document.documentElement.dir=(lang=='ar'||lang=='ur'||lang=='fa'||lang=='he')?'rtl':'ltr';
+ for(let el of document.querySelectorAll('[data-i18n]')){
+  if(!el.dataset.orig)el.dataset.orig=el.textContent.trim();
+  el.textContent=await translateOne(el.dataset.orig,lang);
+ }
+ for(let el of document.querySelectorAll('[placeholder]')){
+  if(!el.dataset.orig)el.dataset.orig=el.placeholder;
+  el.placeholder=await translateOne(el.dataset.orig,lang);
+ }
+}
+langEl.onchange=applyLang;
+
+function tick(){
+ let now=new Date(),opt={timeZone:'Africa/Dar_es_Salaam'};
+ clock.textContent=now.toLocaleTimeString('en-GB',opt);
+ date.textContent=now.toLocaleDateString('en-GB',{...opt,weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
 setInterval(tick,1000);tick();
-function price(){document.getElementById('amount').innerHTML='<b>Kiasi cha kulipa: TSh '+(20000*document.getElementById('months').value).toLocaleString()+'</b>'}
-const v=id=>document.getElementById(id).value.trim();
-async function post(u,d){document.getElementById('msg').textContent='Subiri...';let r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let j=await r.json();document.getElementById('msg').textContent=j.message;alert(j.message);
-if(j.message.includes('Karibu')){document.getElementById('auth').style.display='none';document.getElementById('dash').style.display='block';document.getElementById('welcome').textContent=j.message;document.getElementById('info').textContent='Lugha: '+langEl.value+' | Akaunti: '+document.getElementById('category').value+' | '+document.getElementById('group').value;checkPayment()}}
-function reg(){post('/register',{name:v('fullname'),email:v('regemail'),password:v('regpass'),category:document.getElementById('category').value,group:document.getElementById('group').value,language:langEl.value})}
-function log(){post('/login',{email:v('logemail'),password:v('logpass')})}
-document.getElementById('cpulink').value=window.location.origin+window.location.pathname;
-function copyLink(){let l=document.getElementById('cpulink');l.select();navigator.clipboard.writeText(l.value);
-document.getElementById('copymsg').textContent='Link imecopyiwa: '+l.value}
-async function checkPayment(){let s=document.getElementById('paystatus');s.textContent='CPU inaangalia taarifa ya benki...';
-try{let r=await fetch('/payment-status?email='+encodeURIComponent(v('logemail')||v('regemail')));let j=await r.json();
-if(j.paid){s.textContent='UMELIPA';document.getElementById('password').textContent=j.password;
-document.getElementById('passinfo').textContent='Password yako inaisha: '+j.expiry;
-document.getElementById('cpulink').value=window.location.origin+window.location.pathname+'?password='+j.password;
-document.getElementById('cpupass').value=j.password}
-else{s.textContent='Inasubiri uthibitisho wa benki...'}}
-catch(e){s.textContent='Inasubiri uthibitisho wa benki...'}}
-async function connectCPU(){let p=v('cpupass'),m=document.getElementById('connectmsg');
-if(p.length!=12){m.textContent='Password lazima iwe herufi 12';return}
-m.textContent='CPU inahakiki password yako...';
-try{let r=await fetch('/connect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:p})});
-let j=await r.json();m.textContent=j.message}
-catch(e){m.textContent='CPU inasubiri uhakiki wa server'}}
-let urlpass=new URLSearchParams(window.location.search).get('password');
-if(urlpass&&urlpass.length==12){document.getElementById('dash').style.display='block';
-document.getElementById('auth').style.display='none';
-document.getElementById('welcome').textContent='Karibu';
-document.getElementById('cpupass').value=urlpass;connectCPU()}
-</script></body></html>
+
+function bufToB64(buf){return btoa(String.fromCharCode(...new Uint8Array(buf)))}
+function b64ToBuf(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer}
+regFinger.onclick=async()=>{
+ try{
+  let cred=await navigator.credentials.create({publicKey:{
+   challenge:crypto.getRandomValues(new Uint8Array(32)),
+   rp:{name:'speed_awr360 GLOBAL CPU'},
+   user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'founder',displayName:'Founder and CEO'},
+   pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+   authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},
+   timeout:60000}});
+  localStorage.setItem('founderCred',bufToB64(cred.rawId));
+  fingerMsg.textContent='Fingerprint ya Founder imesajiliwa.';
+ }catch(e){fingerMsg.textContent='Imeshindikana: '+e.message}
+};
+checkFinger.onclick=async()=>{
+ try{
+  let id=localStorage.getItem('founderCred');
+  if(!id){fingerMsg.textContent='Kwanza sajili fingerprint yako.';return}
+  await navigator.credentials.get({publicKey:{
+   challenge:crypto.getRandomValues(new Uint8Array(32)),
+   allowCredentials:[{type:'public-key',id:b64ToBuf(id)}],
+   userVerification:'required',timeout:60000}});
+  fingerMsg.textContent='Imethibitishwa: Wewe ndiye Founder and CEO.';
+  authBox.classList.add('hidden');dash.classList.remove('hidden');
+  userName.textContent='Founder and CEO';userEmail.textContent='George Masambu';
+ }catch(e){fingerMsg.textContent='Hujathibitishwa: '+e.message}
+};
+
+tabReg.onclick=()=>{regForm.classList.remove('hidden');logForm.classList.add('hidden');tabReg.classList.add('active');tabLog.classList.remove('active')};
+tabLog.onclick=()=>{logForm.classList.remove('hidden');regForm.classList.add('hidden');tabLog.classList.add('active');tabReg.classList.remove('active')};
+
+async function hash(text){
+ let buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+ return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function showDash(u){authBox.classList.add('hidden');dash.classList.remove('hidden');userName.textContent=u.name;userEmail.textContent=u.email}
+regForm.onsubmit=async e=>{
+ e.preventDefault();
+ let users=JSON.parse(localStorage.getItem('users')||'[]');
+ let email=regEmail.value.trim().toLowerCase();
+ if(users.find(u=>u.email==email)){msg.textContent='Email hii tayari imesajiliwa. Ingia.';return}
+ let user={name:regName.value.trim(),email,pass:await hash(regPass.value)};
+ users.push(user);localStorage.setItem('users',JSON.stringify(users));
+ sessionStorage.setItem('session',email);showDash(user);
+};
+logForm.onsubmit=async e=>{
+ e.preventDefault();
+ let users=JSON.parse(localStorage.getItem('users')||'[]');
+ let user=users.find(u=>u.email==logEmail.value.trim().toLowerCase());
+ if(!user||user.pass!=await hash(logPass.value)){msg.textContent='Email au Password si sahihi.';return}
+ sessionStorage.setItem('session',user.email);showDash(user);
+};
+logout.onclick=()=>{sessionStorage.removeItem('session');location.reload()};
+let session=sessionStorage.getItem('session');
+if(session){
+ let user=JSON.parse(localStorage.getItem('users')||'[]').find(u=>u.email==session);
+ if(user)showDash(user);
+}
+applyLang();
+</script>
+</body>
+<!-- Mwisho wa code -->
+</html>
