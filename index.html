@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>@speed_awr360° GLOBAL CPU</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#001845;color:#fff;text-align:center}
-header{padding:24px 12px}.praise{font-weight:bold;font-size:19px;line-height:1.5;max-width:560px;margin:0 auto 18px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#001a66;color:#ffd21c;text-align:center}
+header{padding:24px 12px}.praise{color:#ffd21c;font-weight:bold;font-size:19px;line-height:1.5;max-width:560px;margin:0 auto 18px}
 .logo{width:340px;max-width:94%;margin:auto;padding:24px 8px;border:6px solid #f5c542;border-radius:28px;background:radial-gradient(circle at 50% 35%,#0066ff,#001a66 70%);box-shadow:0 0 30px #00aaff,inset 0 0 24px #00ccff;font-family:'Arial Black',Arial,sans-serif;font-style:italic;font-weight:900;line-height:1}
 .logo span{display:block;font-size:29px;color:#ffe600;text-shadow:2px 2px 0 #fff,-1px -1px 0 #7a5c00}
 .logo strong{display:block;font-size:46px;color:#ffd60a;letter-spacing:2px;text-shadow:2px 2px 0 #fff}.logo b{display:block;font-size:96px;color:#ffcf00;letter-spacing:2px;text-shadow:3px 3px 0 #fff,-2px -2px 0 #fff,0 0 18px #ffe600}
 .welcome{color:#ffd21c;font-size:32px;font-weight:900;line-height:1.4;margin:24px auto}
 .clock-card{max-width:520px;margin:20px auto;padding:24px 10px;background:#063078;border:2px solid #ffd21c;border-radius:24px}
 h1{font-size:28px;margin:16px 0 6px;color:#ffd60a}.clock{font-size:44px;font-weight:bold;color:#ffd21c}
-.card{background:#151c33;max-width:520px;margin:16px auto;padding:20px;border-radius:16px;text-align:left}
+.card{background:#00124d;color:#ffd21c;max-width:520px;margin:16px auto;padding:20px;border:1px solid #f5c542;border-radius:16px;text-align:left}
 label{display:block;margin:12px 0 5px}input,select,button{width:100%;padding:13px;border-radius:10px;border:1px solid #334155;font-size:16px}
 button{background:#0284c7;color:#fff;border:0;font-weight:bold;margin-top:14px;cursor:pointer}
 .tabs{display:flex;gap:8px}.tabs button{background:#334155}.tabs button.active{background:#0284c7}
-.msg{min-height:22px;color:#fbbf24}.hidden{display:none}small{color:#cbd5e1}
+.msg{min-height:22px;color:#fbbf24}.hidden{display:none}small{color:#ffd21c}
 .founder{border:2px solid #f59e0b}
 footer{margin-top:36px;padding:28px 14px;background:#000e2c;border-top:3px solid #d6a900;line-height:1.7}
 footer h2,footer h3{color:#ffd21c}footer a{color:#7dd3fc}
@@ -100,9 +100,9 @@ const langs=[["sw","Kiswahili"],["en","English"],["fr","Français"],["ar","ال�
 const langEl=document.getElementById('lang');
 langs.forEach(l=>{let o=document.createElement('option');o.value=l[0];o.textContent=l[1];langEl.appendChild(o)});
 langEl.value=localStorage.getItem('lang')||'sw';
-
+const dict={en:{"Chagua Lugha / Select Language: Lugha 50":"Select Language: 50 Languages","Lengo: Kupanga usimamizi wa mifumo kwa kasi, usalama na ufanisi duniani kote.":"Goal: To organize systems management with speed, safety and efficiency worldwide.","Weka kidole chako kuthibitisha kuwa wewe ndiye Founder and CEO.":"Place your finger to confirm that you are the Founder and CEO.","Sajili Fingerprint Yangu":"Register My Fingerprint","Thibitisha kwa Fingerprint":"Authenticate with Fingerprint","Jisajili":"Register","Ingia":"Log in","Jina lako":"Your name","Tumia herufi 8 au zaidi, changanya herufi na namba.":"Use at least 8 characters, mix letters and numbers.","Karibu":"Welcome","Toka":"Log out"},fr:{"Chagua Lugha / Select Language: Lugha 50":"Choisissez la langue : 50 langues","Lengo: Kupanga usimamizi wa mifumo kwa kasi, usalama na ufanisi duniani kote.":"Objectif : organiser la gestion des systèmes avec rapidité, sécurité et efficacité dans le monde entier.","Weka kidole chako kuthibitisha kuwa wewe ndiye Founder and CEO.":"Placez votre doigt pour confirmer que vous êtes le Fondateur et PDG.","Sajili Fingerprint Yangu":"Enregistrer mon empreinte","Thibitisha kwa Fingerprint":"Authentifier par empreinte","Jisajili":"S'inscrire","Ingia":"Se connecter","Jina lako":"Votre nom","Tumia herufi 8 au zaidi, changanya herufi na namba.":"Utilisez au moins 8 caractères, mélangez lettres et chiffres.","Karibu":"Bienvenue","Toka":"Se déconnecter","Dashboard":"Tableau de bord"}};
 async function translateOne(text,lang){
- if(lang=='sw')return text;
+ if(lang=='sw')return text;if(dict[lang]&&dict[lang][text])return dict[lang][text];
  let key='tr_'+lang+'_'+text,saved=localStorage.getItem(key);
  if(saved)return saved;
  let r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair=sw|'+lang);
