@@ -10,24 +10,30 @@ header{padding:24px 12px}.praise{font-weight:bold;font-size:19px;line-height:1.5
 .logo{width:340px;max-width:94%;margin:auto;padding:24px 8px;border:6px solid #f5c542;border-radius:28px;background:radial-gradient(circle at 50% 35%,#0066ff,#001a66 70%);box-shadow:0 0 30px #00aaff,inset 0 0 24px #00ccff;font-family:'Arial Black',Arial,sans-serif;font-style:italic;font-weight:900;line-height:1}
 .logo span{display:block;font-size:29px;color:#ffe600;text-shadow:2px 2px 0 #fff,-1px -1px 0 #7a5c00}
 .logo strong{display:block;font-size:46px;color:#ffd60a;letter-spacing:2px;text-shadow:2px 2px 0 #fff}.logo b{display:block;font-size:96px;color:#ffcf00;letter-spacing:2px;text-shadow:3px 3px 0 #fff,-2px -2px 0 #fff,0 0 18px #ffe600}
-h1{font-size:28px;margin:16px 0 6px;color:#ffd60a}.clock{font-size:22px;color:#7dd3fc}
+.welcome{color:#ffd21c;font-size:32px;font-weight:900;line-height:1.4;margin:24px auto}
+.clock-card{max-width:520px;margin:20px auto;padding:24px 10px;background:#063078;border:2px solid #ffd21c;border-radius:24px}
+h1{font-size:28px;margin:16px 0 6px;color:#ffd60a}.clock{font-size:44px;font-weight:bold;color:#ffd21c}
 .card{background:#151c33;max-width:520px;margin:16px auto;padding:20px;border-radius:16px;text-align:left}
 label{display:block;margin:12px 0 5px}input,select,button{width:100%;padding:13px;border-radius:10px;border:1px solid #334155;font-size:16px}
 button{background:#0284c7;color:#fff;border:0;font-weight:bold;margin-top:14px;cursor:pointer}
 .tabs{display:flex;gap:8px}.tabs button{background:#334155}.tabs button.active{background:#0284c7}
 .msg{min-height:22px;color:#fbbf24}.hidden{display:none}small{color:#cbd5e1}
 .founder{border:2px solid #f59e0b}
+footer{margin-top:36px;padding:28px 14px;background:#000e2c;border-top:3px solid #d6a900;line-height:1.7}
+footer h2,footer h3{color:#ffd21c}footer a{color:#7dd3fc}
 </style>
 </head>
 <body>
 <header>
 <p class="praise">Praise And Glory To God The Father Almighty, Jesus Christ God Almighty, And The Holy Spirit God Almighty, Amen.</p>
 <div class="logo"><span>@speed_awr360°</span><strong>GLOBAL</strong><b>CPU.</b></div>
-<h1 data-i18n>Karibu @speed_awr360° GLOBAL CPU</h1>
+<div class="welcome">WELCOME TO<br>@speed_awr360° GLOBAL<br>CPU</div>
 <p data-i18n>Lengo: Kupanga usimamizi wa mifumo kwa kasi, usalama na ufanisi duniani kote.</p>
+<div class="clock-card">
 <div class="clock" id="clock">--:--:--</div>
 <div id="date"></div>
 <p>Mwanza City, Tanzania : Africa</p>
+</div>
 </header>
 
 <div class="card">
@@ -75,6 +81,19 @@ button{background:#0284c7;color:#fff;border:0;font-weight:bold;margin-top:14px;c
 <p id="userEmail"></p>
 <button id="logout" data-i18n>Toka</button>
 </div>
+
+<footer>
+<h2>THE GLOBAL TECHNOLOGY</h2>
+<p>@speed_awr360° GLOBAL CPU</p>
+<h3>Founder and CEO</h3>
+<p>George Joseph Masambu<br>Also Known As Garaji Joseph Masambu</p>
+<p>Mwanza City, Tanzania</p>
+<p>Email: <a href="mailto:georgemasambu6@gmail.com">georgemasambu6@gmail.com</a></p>
+<p>Phone / WhatsApp:<br>+255685198068<br>+255744769060<br>+255717314652</p>
+<p>THE GLOBAL POSITIVE MIND SET CENTER</p>
+<p>BRELA Registration Number: 517494<br>Business Activity: TECHNOLOGY<br>TRA TIN: 150-263-719</p>
+<p>© 2026 @speed_awr360° GLOBAL CPU<br>All Rights Reserved.</p>
+</footer>
 
 <script>
 const langs=[["sw","Kiswahili"],["en","English"],["fr","Français"],["ar","العربية"],["es","Español"],["pt","Português"],["de","Deutsch"],["it","Italiano"],["nl","Nederlands"],["ru","Русский"],["zh","中文"],["ja","日本語"],["ko","한국어"],["hi","हिन्दी"],["ur","اردو"],["tr","Türkçe"],["pl","Polski"],["sv","Svenska"],["da","Dansk"],["no","Norsk"],["fi","Suomi"],["el","Ελληνικά"],["he","עברית"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["vi","Tiếng Việt"],["th","ไทย"],["fa","فارسی"],["bn","বাংলা"],["ta","தமிழ்"],["te","తెలుగు"],["mr","मराठी"],["gu","ગુજરાતી"],["pa","ਪੰਜਾਬੀ"],["kn","ಕನ್ನಡ"],["ml","മലയാളം"],["si","සිංහල"],["ne","नेपाली"],["am","አማርኛ"],["ha","Hausa"],["yo","Yorùbá"],["ig","Igbo"],["zu","isiZulu"],["xh","isiXhosa"],["so","Soomaali"],["rw","Kinyarwanda"],["lg","Luganda"],["uk","Українська"],["cs","Čeština"],["ro","Română"]];
