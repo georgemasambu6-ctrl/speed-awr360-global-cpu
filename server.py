@@ -3,6 +3,7 @@ from datetime import datetime, timezone, timedelta
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import psycopg2
 from psycopg2.extras import RealDictCursor
+from hakiki_ai import hakiki_tawala, hakiki_check, hakiki_status
 
 DATABASE_URL = os.environ.get("DATABASE_URL", "")
 PAYMENT_URL = "https://speed-awr360-global-cpu.onrender.com"
@@ -50,7 +51,6 @@ def init_db():
                 created_at TEXT
             );
             """)
-            # Ongeza safu mpya kama payments ilikuwepo kabla
             for col, typ in [("currency","TEXT DEFAULT 'TZS'"),("amount_original","NUMERIC DEFAULT 0"),
                              ("payer_type","TEXT"),("payer_name","TEXT"),("representative","TEXT"),("payer_reg","TEXT")]:
                 c.execute(f"ALTER TABLE payments ADD COLUMN IF NOT EXISTS {col} {typ}")
@@ -90,6 +90,8 @@ class Handler(SimpleHTTPRequestHandler):
             return {}
 
     def do_GET(self):
+        if self.path == "/api/hakiki/status":
+            return self.send_json(200, hakiki_status())
         if self.path == "/api/health":
             return self.send_json(200, {"ok": True, "app": "SPEED AWR360 GLOBAL CPU", "hakiki_ai": True})
         if self.path == "/":
@@ -98,6 +100,15 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         data = self.read_json()
+
+        if self.path == "/api/hakiki/check":
+            return self.send_json(200, hakiki_check(data))
+
+        # HAKIKI AI ya Gemini inatawala vipengele vyote
+        hakiki_matokeo = hakiki_tawala(self.path, data)
+        if hakiki_matokeo:
+            rekodi("INFO", data.get("email") or data.get("device_id"),
+                   f"HAKIKI AI GEMINI - {self.path} - {json.dumps(hakiki_matokeo, default=str)[:500]}")
 
         if self.path == "/api/auth/register":
             if not all(data.get(k) for k in ("name", "email", "phone", "password")):
@@ -158,7 +169,7 @@ class Handler(SimpleHTTPRequestHandler):
                         c.execute("UPDATE devices SET status='EXPIRED' WHERE device_id=%s", (device_id,))
             rekodi("INFO", device_id, f"HAKIKI DEVICE - Status: {status} - OS: {os_name}")
             return self.send_json(200, {"status": status, "device_id": device_id,
-                                        "expires_at": expires_at, "payment_url": PAYMENT_URL})
+                                        "expires_at": expires_at, "payment_url": PAYMENT_URL, "hakiki_ai": hakiki_matokeo})
 
         if self.path == "/api/admin/payment/confirm":
             if not ADMIN_SECRET or self.headers.get("X-Admin-Secret") != ADMIN_SECRET:
@@ -166,7 +177,6 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_json(401, {"message": "Unauthorized"})
             device_id = str(data.get("device_id") or "").strip()
             months = int(data.get("months") or 0)
-            # Thamani kwa TZS: TSh 20,000 kwa mwezi, au pesa yoyote yenye thamani sawa
             amount_tzs = int(data.get("amount_tzs") or data.get("amount_tzs_equivalent") or 0)
             currency = str(data.get("currency") or "TZS").strip().upper()
             amount_original = data.get("amount") or amount_tzs
@@ -199,7 +209,7 @@ class Handler(SimpleHTTPRequestHandler):
             rekodi("IN", data.get("payer_name") or device_id,
                    f"MALIPO YAMETHIBITISHWA - {amount_original} {currency} = TZS {amount_tzs} - Miezi: {months} - Lipa Namba 10055686 - Ref: {reference} - Device: {device_id} - IMETUNZWA",
                    amount_tzs, "TZS")
-            return self.send_json(200, {"ok": True, "status": "PAID", "device_id": device_id, "expires_at": expires_at})
+            return self.send_json(200, {"ok": True, "status": "PAID", "device_id": device_id, "expires_at": expires_at, "hakiki_ai": hakiki_matokeo})
 
         if self.path in ("/api/refund", "/api/send-money"):
             rekodi("INFO", data.get("email"), "ALITAKA KURUDISHIWA/KUTUMIWA PESA - HAKIKI AI IMEKATA - MFUMO NI KUTUNZA TU")
@@ -207,7 +217,7 @@ class Handler(SimpleHTTPRequestHandler):
 
         if self.path == "/api/hakiki/message":
             rekodi("INFO", data.get("email"), f"UJUMBE - {data.get('message','')} - HAKIKI AI imejibu automatic")
-            return self.send_json(200, {"ok": True, "reply": "Ujumbe wako umepokelewa na HAKIKI AI."})
+            return self.send_json(200, {"ok": True, "reply": "Ujumbe wako umepokelewa na HAKIKI AI.", "hakiki_ai": hakiki_matokeo})
 
         return self.send_json(404, {"message": "Not found"})
 
